@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yumzo — Your Food, Your Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6EA;
+    --cream-2:#FFEFDA;
+    --ink:#1B1611;
+    --ink-soft:#5A5048;
+    --orange:#F2790C;
+    --orange-deep:#D6600A;
+    --chili:#D6341F;
+    --turmeric:#FFC531;
+    --leaf:#3C6B35;
+    --white:#FFFFFF;
+    --line: rgba(27,22,17,0.12);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 10px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  /* ---------- focus ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--chili);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,246,234,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:38px;height:38px;flex-shrink:0;}
+  .brand-name{font-family:'Baloo 2';font-weight:800;font-size:22px;color:var(--ink);}
+  .brand-name span{color:var(--orange);}
+  nav.links{display:flex; gap:28px; font-weight:600; font-size:15px;}
+  nav.links a{position:relative; padding:6px 0; color:var(--ink);}
+  nav.links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--chili); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  nav.links a:hover::after{transform:scaleX(1);}
+  .nav-cta{
+    background:var(--ink); color:var(--cream); font-weight:700; font-size:14px;
+    padding:11px 20px; border-radius:100px; display:flex; align-items:center; gap:8px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover{background:var(--chili); transform:translateY(-1px);}
+  .burger{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:64px 0 40px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--white); border:1px solid var(--line);
+    padding:7px 14px; border-radius:100px;
+    font-size:12.5px; font-weight:700; color:var(--orange-deep);
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--leaf); animation:blink 1.8s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 64px);
+    line-height:1.03;
+    color:var(--ink);
+  }
+  .hero h1 .accent{color:var(--orange);}
+  .hero h1 .accent2{color:var(--chili);}
+  .hero p.lede{
+    margin-top:20px; font-size:18px; line-height:1.6; color:var(--ink-soft);
+    max-width:480px;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:15px 26px; border-radius:100px; font-weight:700; font-size:15px;
+    border:2px solid transparent; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--chili); color:var(--white); box-shadow:0 6px 0 #9c2515;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 0 #9c2515;}
+  .btn-primary:active{transform:translateY(2px); box-shadow:0 3px 0 #9c2515;}
+  .btn-ghost{background:transparent; border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--cream);}
+
+  .hero-meta{display:flex; gap:26px; margin-top:38px; flex-wrap:wrap;}
+  .hero-meta div{font-family:'Space Mono'; }
+  .hero-meta .num{font-size:22px; font-weight:700; color:var(--ink);}
+  .hero-meta .lab{font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* ---- radar signature ---- */
+  .radar-wrap{
+    position:relative; aspect-ratio:1/1; max-width:460px; margin:0 auto;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ring{
+    position:absolute; border-radius:50%; border:1.5px dashed rgba(27,22,17,0.18);
+  }
+  .ring1{width:32%; height:32%;}
+  .ring2{width:60%; height:60%;}
+  .ring3{width:88%; height:88%;}
+  .ring4{width:100%; height:100%; border-style:solid; border-color:rgba(27,22,17,0.1);}
+
+  .sweep{
+    position:absolute; width:100%; height:100%; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(242,121,12,0.28), rgba(242,121,12,0) 32%);
+    animation:spin 5s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .center-scooter{
+    position:relative; z-index:5; width:74px; height:74px;
+    background:var(--ink); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 0 8px var(--cream), 0 0 0 9px var(--line);
+  }
+  .center-scooter svg{width:38px; height:38px;}
+
+  .pin{
+    position:absolute; display:flex; flex-direction:column; align-items:center; gap:4px;
+    transform:translate(-50%,-50%);
+  }
+  .pin-dot{
+    width:13px; height:13px; border-radius:50%; background:var(--chili);
+    border:2.5px solid var(--cream);
+    box-shadow:0 0 0 3px rgba(214,52,31,0.25);
+    animation:pulseDot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(214,52,31,0.25);}50%{box-shadow:0 0 0 7px rgba(214,52,31,0.08);}}
+  .pin-label{
+    font-family:'Space Mono'; font-size:10px; background:var(--white);
+    padding:3px 8px; border-radius:6px; border:1px solid var(--line);
+    white-space:nowrap; opacity:0; transform:translateY(4px);
+    transition:opacity .2s ease, transform .2s ease;
+    pointer-events:none;
+  }
+  .pin:hover .pin-label{opacity:1; transform:translateY(0);}
+  .radar-caption{
+    position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+    font-family:'Space Mono'; font-size:11px; color:var(--ink-soft);
+    background:var(--cream); padding:4px 10px;
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    background:var(--ink); color:var(--cream); padding:14px 0; overflow:hidden;
+    white-space:nowrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .strip-track{display:inline-flex; gap:44px; animation:marquee 22s linear infinite;}
+  .strip:hover .strip-track{animation-play-state:paused;}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .strip-item{font-family:'Space Mono'; font-size:13px; display:inline-flex; align-items:center; gap:10px;}
+  .strip-item .sep{color:var(--orange);}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .section-head{max-width:600px; margin-bottom:52px;}
+  .section-head .tag{
+    font-family:'Space Mono'; font-size:12px; color:var(--chili); font-weight:700;
+    text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px; display:block;
+  }
+  .section-head h2{font-size:clamp(28px,3.6vw,42px); line-height:1.08;}
+  .section-head p{margin-top:14px; color:var(--ink-soft); font-size:16.5px; line-height:1.6;}
+
+  .how{padding:100px 0 90px;}
+  .how-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line);}
+  .how-step{
+    padding:34px 26px 34px 0; border-right:1px solid var(--line); position:relative;
+  }
+  .how-step:last-child{border-right:none;}
+  .how-step .idx{
+    font-family:'Space Mono'; font-size:13px; color:var(--orange-deep); font-weight:700;
+  }
+  .how-step h3{font-size:21px; margin:14px 0 10px;}
+  .how-step p{color:var(--ink-soft); font-size:15px; line-height:1.6;}
+  .how-step .ic{width:44px;height:44px; margin-bottom:18px;}
+
+  /* ---------- RESTAURANTS ---------- */
+  .restaurants{padding:20px 0 100px;}
+  .rest-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .rest-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:24px; display:flex; flex-direction:column; gap:14px;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .rest-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 16px 30px rgba(27,22,17,0.08);
+    border-color:transparent;
+  }
+  .rest-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+  .rest-avatar{
+    width:52px; height:52px; border-radius:14px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2'; font-weight:700; font-size:20px; color:var(--white);
+  }
+  .rest-name{font-family:'Baloo 2'; font-size:19px; font-weight:700; line-height:1.2;}
+  .rest-loc{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
+  .dist-badge{
+    font-family:'Space Mono'; font-size:11px; font-weight:700; color:var(--leaf);
+    background:rgba(60,107,53,0.1); padding:5px 9px; border-radius:8px; white-space:nowrap;
+  }
+  .rest-tags{display:flex; gap:7px; flex-wrap:wrap;}
+  .rest-tag{
+    font-size:11.5px; font-weight:600; padding:5px 10px; border-radius:8px;
+    background:var(--cream-2); color:var(--orange-deep);
+  }
+  .rest-actions{display:flex; gap:9px; margin-top:4px;}
+  .rest-btn{
+    flex:1; text-align:center; padding:10px 8px; border-radius:10px; font-size:13px; font-weight:700;
+    border:1.5px solid var(--ink); transition:background .18s ease, color .18s ease;
+  }
+  .rest-btn.call{background:var(--ink); color:var(--cream);}
+  .rest-btn.call:hover{background:var(--chili); border-color:var(--chili);}
+  .rest-btn.wa{background:transparent; color:var(--ink);}
+  .rest-btn.wa:hover{background:var(--leaf); color:var(--white); border-color:var(--leaf);}
+
+  .rest-note{
+    margin-top:34px; font-size:13px; color:var(--ink-soft); font-family:'Space Mono';
+    border:1px dashed var(--line); padding:14px 18px; border-radius:12px; background:var(--white);
+  }
+
+  /* ---------- WHY / MISSION ---------- */
+  .why{padding:90px 0; background:var(--ink); color:var(--cream);}
+  .why-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .why h2{font-size:clamp(28px,3.4vw,40px); line-height:1.1; color:var(--cream);}
+  .why h2 .hl{color:var(--turmeric);}
+  .why p{margin-top:18px; color:rgba(255,246,234,0.7); font-size:16px; line-height:1.7;}
+  .why-list{display:flex; flex-direction:column; gap:20px;}
+  .why-item{display:flex; gap:16px; padding:18px 0; border-bottom:1px solid rgba(255,246,234,0.12);}
+  .why-item:last-child{border-bottom:none;}
+  .why-item .num{font-family:'Space Mono'; color:var(--orange); font-weight:700; font-size:14px;}
+  .why-item h4{font-family:'Baloo 2'; font-size:17px; margin-bottom:5px;}
+  .why-item p{margin-top:0; font-size:14.5px; color:rgba(255,246,234,0.6);}
+
+  /* ---------- CTA ---------- */
+  .cta{padding:100px 0; text-align:center;}
+  .cta h2{font-size:clamp(30px,4.6vw,52px); max-width:720px; margin:0 auto; line-height:1.08;}
+  .cta p{margin:18px auto 34px; max-width:480px; color:var(--ink-soft); font-size:16.5px;}
+  .cta .btn-primary{padding:18px 34px; font-size:16px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(255,246,234,0.55); padding:50px 0 30px;}
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; padding-bottom:30px; border-bottom:1px solid rgba(255,246,234,0.1);}
+  .foot-brand{font-family:'Baloo 2'; font-weight:800; font-size:22px; color:var(--cream);}
+  .foot-brand span{color:var(--orange);}
+  .foot-tag{font-size:13px; margin-top:8px; max-width:260px; line-height:1.5;}
+  .foot-cols{display:flex; gap:60px;}
+  .foot-col h5{font-family:'Space Mono'; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--cream); margin-bottom:14px;}
+  .foot-col a, .foot-col p{display:block; font-size:14px; margin-bottom:10px; color:rgba(255,246,234,0.6);}
+  .foot-col a:hover{color:var(--orange);}
+  .foot-bottom{display:flex; justify-content:space-between; padding-top:22px; font-size:12.5px; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- avatar color rotation ---------- */
+  .c0{background:var(--orange);} .c1{background:var(--chili);} .c2{background:var(--leaf);} .c3{background:#B5551F;} .c4{background:#A8781B;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .radar-wrap{max-width:340px; margin-top:20px;}
+    .how-grid, .rest-grid{grid-template-columns:1fr;}
+    .how-step{border-right:none; border-bottom:1px solid var(--line);}
+    .why-grid{grid-template-columns:1fr; gap:36px;}
+    .foot-grid{flex-direction:column;}
+    .foot-cols{gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="24" fill="#F2790C"/>
+        <path d="M14 30c0-6 4.5-11 10-11s10 5 10 11" stroke="#FFF6EA" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="14" cy="31" r="3" fill="#FFF6EA"/>
+        <circle cx="34" cy="31" r="3" fill="#FFF6EA"/>
+        <path d="M23 19l3-6h4" stroke="#FFF6EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-name">Yum<span>zo</span></div>
+    </div>
+    <nav class="links">
+      <a href="#restaurants">Restaurants</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why Yumzo</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#restaurants">Order Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Now delivering in Malikipuram</div>
+      <h1>Your food.<br>Your way.<br><span class="accent">Your</span> <span class="accent2">town.</span></h1>
+      <p class="lede">Big-city food apps skip small towns. Yumzo brings every local restaurant within 5&nbsp;km straight to your door — starting right here in Malikipuram.</p>
+      <div class="hero-actions">
+        <a href="#restaurants" class="btn btn-primary">Browse restaurants →</a>
+        <a href="#how" class="btn btn-ghost">How it works</a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="num">5 km</div><div class="lab">Delivery radius</div></div>
+        <div><div class="num">05</div><div class="lab">Restaurants live</div></div>
+        <div><div class="num">01</div><div class="lab">Town, and counting</div></div>
+      </div>
+    </div>
+
+    <div class="radar-wrap" aria-hidden="true">
+      <div class="sweep"></div>
+      <div class="ring ring1"></div>
+      <div class="ring ring2"></div>
+      <div class="ring ring3"></div>
+      <div class="ring ring4"></div>
+      <div class="center-scooter">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M9 30c0-6.6 5-12 11-12s11 5.4 11 12" stroke="#FFF6EA" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="9" cy="31.5" r="3.4" fill="#FFF6EA"/>
+          <circle cx="31" cy="31.5" r="3.4" fill="#FFF6EA"/>
+          <path d="M18 17l3.5-7h5" stroke="#FFF6EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <!-- pins positioned around radar -->
+      <div class="pin" style="top:22%; left:38%;"><div class="pin-dot"></div><div class="pin-label">Friendly · 1.2km</div></div>
+      <div class="pin" style="top:32%; left:74%;"><div class="pin-dot"></div><div class="pin-label">Sitaara · 2.4km</div></div>
+      <div class="pin" style="top:70%; left:78%;"><div class="pin-dot"></div><div class="pin-label">Ambika · 0.8km</div></div>
+      <div class="pin" style="top:78%; left:30%;"><div class="pin-dot"></div><div class="pin-label">Shneha · 3.1km</div></div>
+      <div class="pin" style="top:48%; left:14%;"><div class="pin-dot"></div><div class="pin-label">Pranitha · 1.9km</div></div>
+      <div class="radar-caption">live within 5km radius</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span class="strip-item">FRIENDLY RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">SITAARA RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">AMBIKA RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">SHNEHA RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">PRANITHA RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">FRIENDLY RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">SITAARA RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">AMBIKA RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">SHNEHA RESTAURANT <span class="sep">•</span></span>
+    <span class="strip-item">PRANITHA RESTAURANT <span class="sep">•</span></span>
+  </div>
+</div>
+
+<section class="how wrap" id="how">
+  <div class="section-head">
+    <span class="tag">The idea</span>
+    <h2>Tier-1 apps never made it to tier-3 towns. So we built one that starts here.</h2>
+    <p>No commission-hungry middlemen, no restaurants left out because they're "too small." Just the kitchens near you, one call away.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <svg class="ic" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="32" rx="8" fill="#FFEFDA"/><path d="M15 22h14M22 15v14" stroke="#F2790C" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="idx">01 / BROWSE</div>
+      <h3>Find what's near you</h3>
+      <p>See every restaurant within 5&nbsp;km of Malikipuram, sorted by distance — not by who paid the most for placement.</p>
+    </div>
+    <div class="how-step">
+      <svg class="ic" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="32" rx="8" fill="#FFEFDA"/><path d="M14 16h16v10a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V16Z" stroke="#F2790C" stroke-width="2.4"/><path d="M14 16l8 6 8-6" stroke="#F2790C" stroke-width="2.4"/></svg>
+      <div class="idx">02 / ORDER</div>
+      <h3>Call or WhatsApp direct</h3>
+      <p>Tap a restaurant and order straight from them — no app download, no sign-up, works on any phone.</p>
+    </div>
+    <div class="how-step">
+      <svg class="ic" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="32" rx="8" fill="#FFEFDA"/><path d="M12 28l4-9h8l4 9M12 28h16M18 19v-4h4v4" stroke="#F2790C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="idx">03 / DELIVERED</div>
+      <h3>It's at your door, hot</h3>
+      <p>Short distances mean short delivery times — that's the whole advantage of staying hyperlocal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="restaurants wrap" id="restaurants">
+  <div class="section-head">
+    <span class="tag">On Yumzo today</span>
+    <h2>Malikipuram's kitchens, all in one place</h2>
+    <p>Five restaurants are live at launch. Tap call or WhatsApp to order directly — Yumzo connects you, they cook it.</p>
+  </div>
+
+  <div class="rest-grid">
+    <div class="rest-card">
+      <div class="rest-top">
+        <div style="display:flex; gap:12px;">
+          <div class="rest-avatar c0">F</div>
+          <div>
+            <div class="rest-name">Friendly Restaurant</div>
+            <div class="rest-loc">Malikipuram</div>
+          </div>
+        </div>
+        <div class="dist-badge">1.2 km</div>
+      </div>
+      <div class="rest-tags"><span class="rest-tag">Andhra meals</span><span class="rest-tag">Tiffins</span></div>
+      <div class="rest-actions">
+        <a class="rest-btn call" href="tel:+91XXXXXXXXXX">Call</a>
+        <a class="rest-btn wa" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div style="display:flex; gap:12px;">
+          <div class="rest-avatar c1">S</div>
+          <div>
+            <div class="rest-name">Sitaara Restaurant</div>
+            <div class="rest-loc">Malikipuram</div>
+          </div>
+        </div>
+        <div class="dist-badge">2.4 km</div>
+      </div>
+      <div class="rest-tags"><span class="rest-tag">Biryani</span><span class="rest-tag">Curries</span></div>
+      <div class="rest-actions">
+        <a class="rest-btn call" href="tel:+91XXXXXXXXXX">Call</a>
+        <a class="rest-btn wa" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div style="display:flex; gap:12px;">
+          <div class="rest-avatar c2">A</div>
+          <div>
+            <div class="rest-name">Ambika Restaurant</div>
+            <div class="rest-loc">Malikipuram</div>
+          </div>
+        </div>
+        <div class="dist-badge">0.8 km</div>
+      </div>
+      <div class="rest-tags"><span class="rest-tag">Multi-cuisine</span><span class="rest-tag">Chinese</span></div>
+      <div class="rest-actions">
+        <a class="rest-btn call" href="tel:+91XXXXXXXXXX">Call</a>
+        <a class="rest-btn wa" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div style="display:flex; gap:12px;">
+          <div class="rest-avatar c3">S</div>
+          <div>
+            <div class="rest-name">Shneha Restaurant</div>
+            <div class="rest-loc">Malikipuram</div>
+          </div>
+        </div>
+        <div class="dist-badge">3.1 km</div>
+      </div>
+      <div class="rest-tags"><span class="rest-tag">Sweets</span><span class="rest-tag">Snacks</span></div>
+      <div class="rest-actions">
+        <a class="rest-btn call" href="tel:+91XXXXXXXXXX">Call</a>
+        <a class="rest-btn wa" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div style="display:flex; gap:12px;">
+          <div class="rest-avatar c4">P</div>
+          <div>
+            <div class="rest-name">Pranitha Restaurant</div>
+            <div class="rest-loc">Malikipuram</div>
+          </div>
+        </div>
+        <div class="dist-badge">1.9 km</div>
+      </div>
+      <div class="rest-tags"><span class="rest-tag">South Indian</span><span class="rest-tag">Juices</span></div>
+      <div class="rest-actions">
+        <a class="rest-btn call" href="tel:+91XXXXXXXXXX">Call</a>
+        <a class="rest-btn wa" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="rest-note">⚠ placeholder data — cuisine tags, distances and phone numbers above are sample values. Swap in each restaurant's real phone number, cuisine and exact distance before going live.</div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div>
+      <h2>Every tier-1 city has a food app.<br><span class="hl">Tier-3 towns deserve one too.</span></h2>
+      <p>That's the whole idea behind Yumzo — start hyperlocal, help the restaurants already around you get discovered, and grow one town at a time.</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="num">01</div>
+        <div><h4>Small restaurants grow</h4><p>Local kitchens get found by neighbours who didn't know they delivered.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="num">02</div>
+        <div><h4>Hyperlocal by design</h4><p>A tight 5&nbsp;km radius keeps delivery fast and food hot — no 40-minute waits.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="num">03</div>
+        <div><h4>Built to expand</h4><p>Malikipuram is town one. Next: more towns, more states, more languages.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Hungry? Malikipuram's kitchens are five clicks away.</h2>
+    <p>Pick a restaurant, call or WhatsApp them directly, and get it delivered — the Yumzo way.</p>
+    <a href="#restaurants" class="btn btn-primary">See restaurants near you →</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Yum<span>zo</span></div>
+        <p class="foot-tag">Your food, your way — hyperlocal delivery for Malikipuram and every tier-3 town after it.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Explore</h5>
+          <a href="#restaurants">Restaurants</a>
+          <a href="#how">How it works</a>
+          <a href="#why">Why Yumzo</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <p>Malikipuram, East Godavari, AP</p>
+          <p>yumzo@gmail.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Yumzo. All rights reserved.</span>
+      <span class="mono">MADE FOR MALIKIPURAM</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
